@@ -1,0 +1,157 @@
+#include <iostream>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+class BankAccount {
+private:
+    int accNo;
+    char name[50];
+    float balance;
+
+public:
+
+    // Create Account
+    void createAccount() {
+        cout << "\nEnter Account Number : ";
+        cin >> accNo;
+
+        cin.ignore();
+
+        cout << "Enter Customer Name  : ";
+        cin.getline(name, 50);
+
+        cout << "Enter Initial Balance: ";
+        cin >> balance;
+    }
+
+    // Display Account Details
+    void displayAccount() {
+        cout << "\n================================";
+        cout << "\nAccount Number : " << accNo;
+        cout << "\nCustomer Name  : " << name;
+        cout << "\nBalance        : Rs. " << fixed << setprecision(2) << balance;
+        cout << "\n================================\n";
+    }
+
+    // Deposit Money
+    void deposit() {
+        float amount;
+
+        cout << "Enter Amount to Deposit: ";
+        cin >> amount;
+
+        balance += amount;
+
+        cout << "Amount Deposited Successfully!\n";
+    }
+
+    // Withdraw Money
+    void withdraw() {
+        float amount;
+
+        cout << "Enter Amount to Withdraw: ";
+        cin >> amount;
+
+        if (amount > balance) {
+            cout << "Insufficient Balance!\n";
+        }
+        else {
+            balance -= amount;
+            cout << "Withdrawal Successful!\n";
+        }
+    }
+
+    // Return Account Number
+    int getAccNo() {
+        return accNo;
+    }
+
+    // Save Data to File
+    void writeToFile() {
+        ofstream file("BankData.txt", ios::app);
+
+        file << accNo << " "
+             << name << " "
+             << balance << endl;
+
+        file.close();
+    }
+
+    // Show All Accounts
+    void showAllAccounts() {
+        ifstream file("BankData.txt");
+
+        int acc;
+        char cname[50];
+        float bal;
+
+        cout << "\n====== CUSTOMER RECORDS ======\n";
+
+        while (file >> acc >> cname >> bal) {
+
+            cout << "\nAccount No : " << acc;
+            cout << "\nName       : " << cname;
+            cout << "\nBalance    : Rs. " << bal;
+            cout << "\n-----------------------------";
+        }
+
+        file.close();
+    }
+};
+
+int main() {
+
+    BankAccount b;
+    int choice;
+
+    do {
+
+        cout << "\n========== BANK MANAGEMENT SYSTEM ==========\n";
+
+        cout << "1. Create Account\n";
+        cout << "2. Deposit Money\n";
+        cout << "3. Withdraw Money\n";
+        cout << "4. Display Current Account\n";
+        cout << "5. Show All Accounts\n";
+        cout << "6. Exit\n";
+
+        cout << "\nEnter Your Choice: ";
+        cin >> choice;
+
+        switch(choice) {
+
+        case 1:
+            b.createAccount();
+            b.writeToFile();
+            cout << "Account Created Successfully!\n";
+            break;
+
+        case 2:
+            b.deposit();
+            break;
+
+        case 3:
+            b.withdraw();
+            break;
+
+        case 4:
+            b.displayAccount();
+            break;
+
+        case 5:
+            b.showAllAccounts();
+            break;
+
+        case 6:
+            cout << "Thank You!\n";
+            break;
+
+        default:
+            cout << "Invalid Choice!\n";
+        }
+
+    } while(choice != 6);
+
+    return 0;
+}
